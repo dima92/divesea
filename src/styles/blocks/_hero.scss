@@ -1,0 +1,239 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.btn--outline {
+  background-color: transparent;
+  color: $dark-color;
+  border: 1.5px solid $dark-color;
+}
+
+.btn--outline:hover {
+  background-color: $dark-color;
+  color: $white-color;
+}
+
+.hero {
+  padding: to-rem(110) 0 to-rem(165);
+  overflow-x: clip;
+
+  &__container {
+    @include grid(2, 40, null, center);
+    grid-template-columns: 1fr 1.1fr;
+
+    @include respond-to("tablet") {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  &__line {
+    width: to-rem(195);
+    height: to-rem(1);
+    background-color: #201f1f;
+    opacity: 0.2;
+    margin-bottom: to-rem(10);
+
+    @include respond-to("tablet") {
+      margin-inline: auto;
+    }
+  }
+
+  &__title {
+    font-family: $font-family;
+    font-size: fluid(75, 42, 1.2);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: $dark-color;
+    text-transform: capitalize;
+    margin-bottom: to-rem(16);
+  }
+
+  &__desc {
+    font-family: $font4;
+    font-size: to-rem(18);
+    line-height: 1.56;
+    color: $text-muted-color;
+    max-width: to-rem(490);
+    margin-bottom: to-rem(45);
+
+    strong {
+      color: $dark-color;
+      font-weight: 600;
+    }
+
+    @include respond-to("tablet") {
+      margin-inline: auto;
+    }
+  }
+
+  &__buttons {
+    @include flex(row, null, null, 22, false, wrap);
+    margin-bottom: to-rem(82);
+
+    @include respond-to("tablet") {
+      justify-content: center;
+    }
+  }
+
+  &__visual {
+    position: relative;
+    @include flex(column, null, center);
+    width: 100%;
+
+    @include respond-to("tablet") {
+      margin-top: to-rem(20);
+    }
+  }
+
+  &__cards {
+    position: relative;
+    width: 100%;
+    max-width: to-rem(580);
+    aspect-ratio: 580 / 440;
+
+    @include respond-to("tablet") {
+      max-width: to-rem(480);
+    }
+
+    @include respond-to("mobile") {
+      max-width: to-rem(340);
+    }
+  }
+
+  &__card {
+    position: absolute;
+    border-radius: clamp(to-rem(14), 3vw, to-rem(25));
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(20, 20, 22, 0.25);
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      opacity $transition-duration ease,
+      transform $transition-duration ease;
+
+    &.is-changing {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  &__card--main {
+    top: 0;
+    left: 0;
+    width: 67.2%;
+    aspect-ratio: 390 / 395;
+    z-index: 2;
+
+    @include respond-to("tablet") {
+      left: 3%;
+    }
+  }
+
+  &__card--secondary {
+    top: 30.7%;
+    left: 71.5%;
+    width: 55.1%;
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+
+    @include respond-to("tablet") {
+      left: 66%;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 6.8%;
+    left: 69.8%;
+    width: 22%;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+
+    @include respond-to("tablet") {
+      left: 65%;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    top: -3.4%;
+    right: -3.4%;
+    width: 29.3%;
+    height: 50%;
+    background-image: radial-gradient($placeholder-color 2px, transparent 2px);
+    background-size: to-rem(16) to-rem(16);
+    z-index: 0;
+    pointer-events: none;
+
+    @include respond-to("mobile") {
+      background-size: to-rem(12) to-rem(12);
+    }
+  }
+}
+
+.stats {
+  @include flex(row, null, null, 60);
+
+  @include respond-to("tablet") {
+    justify-content: center;
+  }
+
+  &__item {
+    @include flex(column-reverse, null, null, 6);
+  }
+
+  &__value {
+    font-size: to-rem(36);
+    font-weight: 600;
+    line-height: 1.15;
+    color: $dark-color;
+  }
+
+  &__label {
+    font-size: to-rem(13);
+    font-weight: 500;
+    color: $grey-color;
+  }
+}
+
+.slider-controls {
+  @include flex(row, center, center, 24, true);
+  padding: to-rem(16) to-rem(24);
+  background-color: #fcfcfd;
+  border-radius: to-rem(17);
+  box-shadow: 0 20px 35px rgba(15, 15, 15, 0.08);
+  margin-top: to-rem(24);
+  margin-right: to-rem(140);
+  z-index: 3;
+
+  @include respond-to("tablet") {
+    margin-right: 0;
+    padding: to-rem(12) to-rem(20);
+    gap: to-rem(18);
+  }
+
+  &__btn {
+    background: none;
+    border: none;
+    color: #929292;
+    cursor: pointer;
+    @include flex(row, null, center);
+    transition: color $transition-duration ease;
+
+    @include hover {
+      color: $dark-color;
+    }
+  }
+
+  &__divider {
+    width: to-rem(2);
+    height: to-rem(24);
+    background-color: #e6e8ec;
+  }
+}

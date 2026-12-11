@@ -1,0 +1,121 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.faq {
+  padding: to-rem(80) 0 to-rem(120);
+  background-color: $white-color;
+
+  @include respond-to("tablet") {
+    padding: to-rem(50) 0 to-rem(80);
+  }
+
+  &__title {
+    font-family: $font-family;
+    font-size: fluid(45, 30);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: $dark-color;
+    margin-bottom: to-rem(75);
+
+    span {
+      display: block;
+      color: #c5c5c5;
+    }
+
+    @include respond-to("tablet") {
+      margin-bottom: to-rem(45);
+    }
+  }
+
+  &__list {
+    max-width: to-rem(1150);
+    margin-inline: auto;
+  }
+
+  &__item {
+    border-bottom: to-rem(1) solid #adadad;
+
+    &[open] .faq__icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+  }
+
+  &__question {
+    @include flex(row, space-between, center, 20);
+    padding: to-rem(32) to-rem(12) to-rem(24);
+    font-family: $font4;
+    font-size: fluid(24, 16);
+    font-weight: 600;
+    line-height: 1.4;
+    color: #323142;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: color $transition-duration ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include hover {
+      color: $dark-color;
+    }
+
+    @include respond-to("tablet") {
+      padding: to-rem(22) to-rem(4) to-rem(18);
+    }
+  }
+
+  &__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: to-rem(32);
+    height: to-rem(32);
+    border-radius: 50%;
+    background-color: $dark-color;
+
+    @include respond-to("tablet") {
+      width: to-rem(26);
+      height: to-rem(26);
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: $white-color;
+      border-radius: to-rem(2);
+      transition:
+        transform $transition-duration ease,
+        opacity $transition-duration ease;
+    }
+
+    &::before {
+      width: to-rem(12);
+      height: to-rem(2);
+      transform: translate(-50%, -50%);
+    }
+
+    &::after {
+      width: to-rem(2);
+      height: to-rem(12);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &__answer {
+    padding: 0 to-rem(50) to-rem(28) to-rem(12);
+    font-family: $font4;
+    font-size: fluid(16, 14);
+    line-height: 1.65;
+    color: $text-muted-color;
+
+    @include respond-to("tablet") {
+      padding: 0 to-rem(16) to-rem(20) to-rem(4);
+    }
+  }
+}

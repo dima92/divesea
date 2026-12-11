@@ -1,0 +1,112 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.explore {
+  padding: to-rem(100) 0 to-rem(100);
+  background-color: $white-color;
+
+  @include respond-to("tablet") {
+    padding: to-rem(60) 0;
+  }
+
+  &__title {
+    color: $dark-color;
+    margin-bottom: to-rem(50);
+
+    @include respond-to("tablet") {
+      margin-bottom: to-rem(32);
+    }
+  }
+
+  &__filters {
+    margin-bottom: to-rem(65);
+
+    @include respond-to("tablet") {
+      margin-bottom: to-rem(40);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: to-rem(40) to-rem(30);
+
+    @include respond-to("desktop-sm") {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to("tablet") {
+      grid-template-columns: repeat(2, 1fr);
+      gap: to-rem(24) to-rem(20);
+    }
+
+    @include respond-to("mobile") {
+      grid-template-columns: 1fr;
+    }
+
+    .nft-card {
+      flex: none;
+      width: 100%;
+
+      &.is-hidden {
+        display: none;
+      }
+    }
+  }
+
+  &__footer {
+    @include flex(row, flex-end, center);
+    margin-top: to-rem(65);
+
+    @include respond-to("tablet") {
+      margin-top: to-rem(40);
+    }
+  }
+}
+
+.filters {
+  @include flex(row, center, center, 22, false, false);
+
+  @include respond-to("tablet") {
+    gap: to-rem(12);
+  }
+
+  &__btn {
+    @include flex(row, center, center, 10, true);
+    height: to-rem(56);
+    padding: 0 to-rem(22);
+    background-color: transparent;
+    border: to-rem(2) solid $dark-color;
+    border-radius: to-rem(14);
+    font-family: inherit;
+    font-size: to-rem(16);
+    font-weight: 600;
+    color: $dark-color;
+    cursor: pointer;
+    transition:
+      background-color $transition-duration ease,
+      color $transition-duration ease,
+      transform 0.15s ease;
+
+    @include respond-to("tablet") {
+      height: to-rem(44);
+      padding: 0 to-rem(16);
+      font-size: to-rem(14);
+      border-radius: to-rem(12);
+    }
+
+    @include hover {
+      background-color: $dark-color;
+      color: $white-color;
+    }
+
+    &.is-active {
+      background-color: $dark-color;
+      color: $white-color;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}

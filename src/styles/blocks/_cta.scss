@@ -1,0 +1,129 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.btn--white {
+  background-color: $white-color;
+  color: $dark-color;
+
+  @include hover {
+    background-color: #e6e8ec;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.btn--outline-white {
+  background-color: transparent;
+  color: $white-color;
+  border: to-rem(1.5) solid $white-color;
+
+  @include hover {
+    background-color: $white-color;
+    color: $dark-color;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.cta {
+  padding: to-rem(40) 0 to-rem(140);
+  background-color: $white-color;
+
+  @include respond-to("tablet") {
+    padding: to-rem(30) 0 to-rem(90);
+  }
+
+  &__banner {
+    @include flex(row, space-between, center, 40);
+    padding: to-rem(32) to-rem(32) to-rem(32) to-rem(66);
+    background-color: $dark-color;
+    border-radius: to-rem(30);
+    overflow: hidden;
+
+    @include respond-to("tablet") {
+      flex-direction: column;
+      text-align: center;
+      padding: to-rem(45) to-rem(24) to-rem(32);
+      border-radius: to-rem(24);
+      gap: to-rem(36);
+    }
+  }
+
+  &__content {
+    max-width: to-rem(520);
+  }
+
+  &__title {
+    font-family: $font-family;
+    font-size: fluid(45, 28);
+    font-weight: 600;
+    line-height: 1.2;
+    color: $white-color;
+    margin-bottom: to-rem(12);
+  }
+
+  &__desc {
+    font-family: $font-family;
+    font-size: fluid(20, 15);
+    font-weight: 500;
+    line-height: 1.4;
+    color: #d4d4d4;
+    opacity: 0.75;
+    margin-bottom: to-rem(45);
+
+    @include respond-to("tablet") {
+      margin-bottom: to-rem(32);
+    }
+  }
+
+  &__buttons {
+    @include flex(row, null, center, 24, false, wrap);
+
+    @include respond-to("tablet") {
+      justify-content: center;
+      gap: to-rem(16);
+    }
+  }
+
+  &__btn {
+    height: to-rem(62);
+    padding-inline: to-rem(28);
+    text-transform: capitalize;
+    font-size: to-rem(18);
+    border-radius: to-rem(12);
+
+    @include respond-to("tablet") {
+      height: to-rem(50);
+      padding-inline: to-rem(22);
+      font-size: to-rem(15);
+    }
+  }
+
+  &__visual {
+    position: relative;
+    flex-shrink: 0;
+    width: to-rem(369);
+    height: to-rem(249);
+    border-radius: to-rem(18);
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.14);
+
+    @include respond-to("tablet") {
+      width: 100%;
+      max-width: to-rem(340);
+      height: auto;
+      aspect-ratio: 369 / 249;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: to-rem(18);
+    object-fit: cover;
+  }
+}

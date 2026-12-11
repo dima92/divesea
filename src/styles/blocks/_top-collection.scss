@@ -1,0 +1,226 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.top-collection {
+  padding: to-rem(200) 0 to-rem(100);
+  background-color: $white-color;
+
+  @include respond-to("tablet") {
+    padding: to-rem(70) 0 to-rem(60);
+  }
+
+  &__title {
+    color: $dark-color;
+    margin-bottom: to-rem(75);
+
+    @include respond-to("tablet") {
+      margin-bottom: to-rem(40);
+    }
+  }
+
+  &__footer {
+    @include flex(row, flex-end, center);
+    margin-top: to-rem(45);
+
+    @include respond-to("tablet") {
+      margin-top: to-rem(30);
+    }
+  }
+}
+
+.collection-table {
+  width: 100%;
+
+  &__head,
+  .collection-row {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr 0.8fr 0.6fr;
+    align-items: center;
+    gap: to-rem(16);
+
+    @include respond-to("tablet") {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  &__head {
+    padding-bottom: to-rem(24);
+  }
+
+  &__th {
+    font-size: to-rem(18);
+    font-weight: 500;
+    color: #93989a;
+    text-align: center;
+
+    &--main {
+      text-align: left;
+    }
+
+    &--hide-mobile {
+      @include respond-to("tablet") {
+        display: none;
+      }
+    }
+
+    @include respond-to("tablet") {
+      font-size: to-rem(14);
+
+      &:nth-child(3) {
+        display: none;
+      }
+
+      &:nth-child(2) {
+        text-align: right;
+      }
+    }
+  }
+
+  &__body {
+    list-style: none;
+  }
+}
+
+.collection-row {
+  padding: to-rem(26) 0;
+  border-bottom: to-rem(1) solid #ebe9e9;
+  transition: background-color $transition-duration ease;
+
+  @include respond-to("tablet") {
+    padding: to-rem(18) 0;
+  }
+
+  &__author {
+    @include flex(row, flex-start, center, 22);
+
+    @include respond-to("tablet") {
+      gap: to-rem(14);
+    }
+  }
+
+  &__avatar {
+    width: to-rem(76);
+    height: to-rem(76);
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: to-rem(2) solid $white-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    @include respond-to("tablet") {
+      width: to-rem(52);
+      height: to-rem(52);
+    }
+  }
+
+  &__info {
+    @include flex(column, null, flex-start, 4);
+  }
+
+  &__name {
+    font-size: to-rem(22);
+    font-weight: 600;
+    color: $dark-color;
+    text-decoration: none;
+    transition: opacity $transition-duration ease;
+
+    @include hover {
+      opacity: 0.75;
+    }
+
+    @include respond-to("tablet") {
+      font-size: to-rem(16);
+    }
+  }
+
+  &__by {
+    font-size: to-rem(16);
+    font-weight: 400;
+    color: #64748b;
+
+    @include respond-to("tablet") {
+      font-size: to-rem(13);
+    }
+  }
+
+  &__cell {
+    font-size: to-rem(20);
+    font-weight: 600;
+    color: $dark-color;
+    text-align: center;
+
+    &--hide-mobile {
+      @include respond-to("tablet") {
+        display: none;
+      }
+    }
+
+    &--percent {
+      @include respond-to("tablet") {
+        display: none;
+      }
+    }
+
+    &--volume {
+      @include respond-to("tablet") {
+        @include flex(column, null, flex-end, 4);
+      }
+    }
+  }
+
+  &__price {
+    @include flex(row, center, center, 8);
+    font-size: to-rem(20);
+    font-weight: 600;
+    color: $dark-color;
+
+    @include respond-to("tablet") {
+      font-size: to-rem(16);
+      gap: to-rem(5);
+    }
+  }
+
+  &__percent {
+    font-size: to-rem(20);
+    font-weight: 500;
+
+    &--up {
+      color: #10c352;
+    }
+
+    &--down {
+      color: #e23333;
+    }
+  }
+
+  &__percent-mobile {
+    display: none;
+    font-size: to-rem(13);
+    font-weight: 500;
+
+    @include respond-to("tablet") {
+      display: block;
+    }
+  }
+}
+
+.explore-link {
+  @include flex(row, null, center, 10, true);
+  font-size: to-rem(16);
+  font-weight: 500;
+  color: #acadb9;
+  text-decoration: none;
+  transition: color $transition-duration ease;
+
+  svg {
+    transition: transform $transition-duration ease;
+  }
+
+  @include hover {
+    color: $dark-color;
+
+    svg {
+      transform: translateX(to-rem(4));
+    }
+  }
+}
